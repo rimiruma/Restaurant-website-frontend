@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cormorant_Garamond } from "next/font/google";
+import { ArrowRight } from "lucide-react";
 import MenuImage from "@/components/MenuImage";
 
 const cormorant = Cormorant_Garamond({
@@ -106,7 +107,7 @@ const GetFeaturedMenu = () => {
           </p>
         </motion.div>
 
-        {/* Live Category Filter Tabs */}
+        {/* Live Category Filter Tabs with Sliding Pill Animation */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-12">
           {categories.map((category) => {
             const isActive = activeCategory === category;
@@ -115,13 +116,20 @@ const GetFeaturedMenu = () => {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 sm:px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer border ${
+                className={`relative px-4 sm:px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 cursor-pointer border ${
                   isActive
-                    ? "bg-[#d95816] border-[#d95816] text-white shadow-sm"
+                    ? "border-[#d95816] text-white"
                     : "bg-white border-[#e6ddd1] text-[#333333] hover:border-[#d95816] hover:text-[#d95816]"
                 }`}
               >
-                {category}
+                {isActive && (
+                  <motion.span
+                    layoutId="featuredCategoryTab"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 bg-[#d95816] shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
               </button>
             );
           })}
@@ -196,20 +204,36 @@ const GetFeaturedMenu = () => {
                 <motion.div
                   layout
                   key={item._id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="bg-white border border-[#efe7dc] shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col group overflow-hidden"
+                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  whileHover={{ y: -8 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: index * 0.06,
+                    y: { type: "spring", stiffness: 300, damping: 22 },
+                  }}
+                  className="bg-white border border-[#efe7dc] hover:border-[#d95816]/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group overflow-hidden"
                 >
-                  {/* Dish Image */}
+                  {/* Dish Image with gentle ambient breathing motion + hover zoom */}
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
-                    <MenuImage
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                    />
+                    <motion.div
+                      animate={{ scale: [1, 1.05, 1] }}
+                      transition={{
+                        duration: 6 + (index % 3),
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="relative w-full h-full"
+                    >
+                      <MenuImage
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                    </motion.div>
                     {item.category && (
                       <span className="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-[0.18em] px-3 py-1">
                         {item.category}
@@ -240,9 +264,10 @@ const GetFeaturedMenu = () => {
                     <div className="mt-5 pt-4 border-t border-gray-100">
                       <Link
                         href={`/menu/${item._id}`}
-                        className="block w-full text-center border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#d95816] hover:border-[#d95816] hover:text-white text-[11px] font-semibold uppercase tracking-[0.2em] py-2.5 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 w-full border border-[#1a1a1a] text-[#1a1a1a] hover:bg-[#d95816] hover:border-[#d95816] hover:text-white text-[11px] font-semibold uppercase tracking-[0.2em] py-2.5 transition-all duration-300"
                       >
-                        View Details
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
                       </Link>
                     </div>
                   </div>
