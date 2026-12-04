@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import { FaStar } from "react-icons/fa";
+import MenuImage from "@/components/MenuImage";
 
 export default function MenuDetailsPage() {
   const { id } = useParams();
@@ -45,7 +45,7 @@ export default function MenuDetailsPage() {
 
         {/* Image */}
         <div className="relative w-full h-[420px] rounded-xl overflow-hidden shadow-lg">
-          <Image
+          <MenuImage
             src={item.image}
             alt={item.name}
             fill

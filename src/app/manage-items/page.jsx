@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { FaEdit, FaTrash, FaEye, FaPlus } from "react-icons/fa";
 import toast from "react-hot-toast";
+import MenuImage from "@/components/MenuImage";
 
 const ManageMenuPage = () => {
     const [menuItems, setMenuItems] = useState([]);
@@ -96,8 +96,8 @@ const ManageMenuPage = () => {
                                         <td>
                                             <div className="avatar">
                                                 <div className="mask mask-squircle w-12 h-12">
-                                                    <Image
-                                                        src={item.image || "/placeholder.png"}
+                                                    <MenuImage
+                                                        src={item.image}
                                                         alt={item.name}
                                                         width={48}
                                                         height={48}

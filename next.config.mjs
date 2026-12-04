@@ -2,17 +2,13 @@
 const nextConfig = {
   images: {
     remotePatterns: [
-      // Cloudinary
       {
         protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "/**",
+        hostname: "**",
       },
-      // ImgBB
       {
-        protocol: "https",
-        hostname: "i.ibb.co",
-        pathname: "/**",
+        protocol: "http",
+        hostname: "**",
       },
     ],
   },

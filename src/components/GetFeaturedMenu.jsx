@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import MenuImage from "@/components/MenuImage";
 
 const GetFeaturedMenu = () => {
   const [items, setItems] = useState([]);
@@ -13,7 +13,7 @@ const GetFeaturedMenu = () => {
       try {
         const res = await fetch("/api/menu?limit=8");
         const data = await res.json();
-        setItems(data);
+        setItems(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to fetch menu items:", error);
       }
@@ -36,7 +36,7 @@ const GetFeaturedMenu = () => {
           >
             {/* Image */}
             <div className="w-full h-40 relative mb-4">
-              <Image
+              <MenuImage
                 src={item.image}
                 alt={item.name}
                 fill
@@ -50,7 +50,7 @@ const GetFeaturedMenu = () => {
 
             {/* Description */}
             <p className="text-sm text-gray-600 mt-2 flex-grow">
-              {item.description.slice(0, 80)}...
+              {(item.description || "").slice(0, 80)}...
             </p>
 
             {/* Price */}

@@ -1,126 +1,105 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { Cormorant_Garamond } from "next/font/google";
+import leftDishImg from "../../public/Images/popular-left.jpg";
+import rightDiningImg from "../../public/Images/popular-right.jpg";
 
-const dishes = [
-  {
-    id: 1,
-    name: "Grilled Chicken",
-    price: "$12.99",
-    image: "/Images/Grilled-Chicken.png",
-    desc: "Juicy grilled chicken with herbs and spices, served hot.",
-  },
-  {
-    id: 2,
-    name: "Beef Burger",
-    price: "$9.99",
-    image: "/Images/Beef-Burger.png",
-    desc: "Classic beef burger with cheese, lettuce, and our special sauce.",
-  },
-  {
-    id: 3,
-    name: "Italian Pizza",
-    price: "$14.50",
-    image: "/Images/Italian-Pizza.png",
-    desc: "Freshly baked Italian pizza topped with mozzarella and basil.",
-  },
-  {
-    id: 4,
-    name: "Pasta Alfredo",
-    price: "$11.75",
-    image: "/Images/Pasta-Alfredo.png",
-    desc: "Creamy Alfredo pasta with parmesan and garlic, a classic delight.",
-  },
-];
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
 
 const PopularDishes = () => {
   return (
-    <section
-      className="
-        relative w-full py-20 overflow-hidden
-        bg-gradient-to-br
-        from-[#fff7ed]
-        via-[#fff1e6]
-        to-[#ffe4cc]
-      "
-    >
-      {/* Texture */}
-      <div className="absolute inset-0 bg-[url('/Images/noise.png')] opacity-10 pointer-events-none" />
+    <section className="relative w-full bg-white pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 overflow-hidden">
+      {/* Warm Ivory Top Backdrop so bottom of photos overlaps onto white */}
+      <div className="absolute inset-x-0 top-0 h-[82%] bg-[#fbf7f2]" />
 
-      {/* Header (centered, limited width) */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="relative text-center mb-14 max-w-3xl mx-auto px-4"
-      >
-        <p className="text-orange-500 font-semibold tracking-widest uppercase">
-          Popular Items
-        </p>
-        <h2 className="text-4xl md:text-5xl font-extrabold mt-3">
-          Our Popular Dishes
-        </h2>
-        <p className="text-gray-600 mt-4">
-          Discover our most loved dishes, crafted with fresh ingredients
-          and authentic flavors.
-        </p>
-      </motion.div>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Editorial Text + Landscape Platter Image */}
+          <div className="lg:col-span-6 flex flex-col">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              {/* Eyebrow */}
+              <div className="flex items-center gap-4 mb-5">
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d95816]">
+                  Refresh Your Taste Buds
+                </span>
+                <span className="h-px w-16 sm:w-24 bg-[#d95816]/60" />
+              </div>
 
-      {/* 🔥 FULL WIDTH GRID */}
-      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 px-5">
-        {dishes.map((dish, index) => (
-          <motion.div
-            key={dish.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            viewport={{ once: true }}
-            className="
-              bg-white overflow-hidden
-              shadow-md hover:shadow-[0_20px_40px_rgba(255,140,0,0.25)]
-              transition duration-300 group
-            "
-          >
-            {/* Image */}
-            <div className="relative h-52 xl:h-52 overflow-hidden">
+              {/* Serif Headline */}
+              <h2
+                className={`${cormorant.className} text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#1a1a1a] leading-[1.1] tracking-tight`}
+              >
+                Enjoy An Exceptional
+                <br />
+                Journey of Taste
+              </h2>
+
+              {/* Description */}
+              <p className="mt-6 text-[#555555] text-sm sm:text-base leading-relaxed max-w-md">
+                We see our customers as invited guests to a party, and we are
+                the hosts. It&apos;s our job every day to make every important
+                aspect of the customer experience a little bit better.
+              </p>
+
+              {/* CTA Button */}
+              <div className="mt-7">
+                <Link
+                  href="/menu"
+                  className="inline-block bg-[#d95816] hover:bg-[#be490e] text-white text-xs font-semibold uppercase tracking-[0.2em] px-8 py-3.5 rounded-none shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  Discover More
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Left Landscape Dish Photo */}
+            <motion.div
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="mt-12 lg:mt-16 relative w-full aspect-[16/10] overflow-hidden shadow-lg group"
+            >
               <Image
-                src={dish.image}
-                alt={dish.name}
+                src={leftDishImg}
+                alt="Signature Grilled Platter"
                 fill
-                className="object-cover p-4 group-hover:scale-110 transition duration-500"
+                placeholder="blur"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+          </div>
+
+          {/* Right Column: Tall Portrait Dining Experience Photo */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-6 lg:pt-20"
+          >
+            <div className="relative w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden shadow-xl group">
+              <Image
+                src={rightDiningImg}
+                alt="TasteBite Dining Experience"
+                fill
+                placeholder="blur"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
-
-            {/* Content */}
-            <div className="p-6 text-center">
-              <h3 className="text-xl font-bold text-gray-900">
-                {dish.name}
-              </h3>
-
-              <p className="text-orange-500 font-semibold mt-2 text-lg">
-                {dish.price}
-              </p>
-
-              {/* ✅ New Description */}
-              <p className="text-gray-500 text-sm mt-2">
-                {dish.desc}
-              </p>
-
-              <button
-                className="
-                  btn w-full mt-5
-                  bg-orange-500 hover:bg-orange-600
-                  text-white border-none
-                  px-6
-                "
-              >
-                Order Now
-              </button>
-            </div>
           </motion.div>
-        ))}
+        </div>
       </div>
     </section>
   );

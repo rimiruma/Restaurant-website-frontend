@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import MenuImage from "@/components/MenuImage";
 
 const AllItems = () => {
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
@@ -14,9 +15,12 @@ const AllItems = () => {
       try {
         const res = await fetch("/api/menu");
         const data = await res.json();
-        setItems(data);
+        setItems(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to fetch all menu items:", error);
+        setItems([]);
+      } finally {
+        setLoading(false);
       }
     };
     fetchData();
@@ -29,7 +33,7 @@ const AllItems = () => {
     // Search by name
     if (searchTerm) {
       data = data.filter((item) =>
-        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+        item.name?.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
@@ -80,7 +84,7 @@ const AllItems = () => {
             className="bg-white border rounded-xl p-4 shadow hover:shadow-xl transition flex flex-col"
           >
             <div className="w-full h-48 relative mb-4">
-              <Image
+              <MenuImage
                 src={item.image}
                 alt={item.name}
                 fill
@@ -93,7 +97,7 @@ const AllItems = () => {
             </h2>
 
             <p className="text-sm text-gray-600 mt-2 flex-grow">
-              {item.description.slice(0, 80)}...
+              {(item.description || "").slice(0, 80)}...
             </p>
 
             <p className="font-bold mt-2 mb-4 text-[#2F6F4E]">
@@ -109,11 +113,17 @@ const AllItems = () => {
         ))}
       </div>
 
-      {/* Empty State */}
-      {filteredItems.length === 0 && (
-        <p className="text-center text-gray-500 mt-10">
-          No menu items found 😔
+      {/* Loading / Empty State */}
+      {loading ? (
+        <p className="text-center text-orange-500 font-semibold mt-10">
+          Loading menu items...
         </p>
+      ) : (
+        filteredItems.length === 0 && (
+          <p className="text-center text-gray-500 mt-10">
+            No menu items found 😔
+          </p>
+        )
       )}
     </section>
   );
