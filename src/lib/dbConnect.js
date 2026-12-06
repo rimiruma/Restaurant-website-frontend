@@ -1,11 +1,5 @@
 import { MongoClient, ServerApiVersion } from "mongodb";
 
-const uri = process.env.MONGODB_URI;
-const dbname = process.env.DBNAME;
-
-if (!uri) throw new Error("Please define MONGODB_URI in .env.local");
-if (!dbname) throw new Error("Please define DBNAME in .env.local");
-
 // Define your collection names
 export const collections = {
   MenuItems: "menuitems",
@@ -14,6 +8,12 @@ export const collections = {
 let client;
 
 async function getClient() {
+  const uri = process.env.MONGODB_URI;
+  const dbname = process.env.DBNAME;
+
+  if (!uri) throw new Error("Please define MONGODB_URI in environment variables");
+  if (!dbname) throw new Error("Please define DBNAME in environment variables");
+
   if (!global._mongoClientPromise) {
     client = new MongoClient(uri, {
       serverApi: {
@@ -27,11 +27,11 @@ async function getClient() {
       throw err;
     });
   }
-  return global._mongoClientPromise;
+  return { connectedClient: await global._mongoClientPromise, dbname };
 }
 
 // dbConnect function
 export async function dbConnect(collectionName) {
-  const connectedClient = await getClient();
+  const { connectedClient, dbname } = await getClient();
   return connectedClient.db(dbname).collection(collectionName);
 }
