@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
-import { MapPin, Phone, Mail, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import heroBannerImg from "../../../public/Images/hero-banner.jpg";
 import pizzaSlideImg from "../../../public/Images/hero-slide-pizza.jpg";
 import burgerSlideImg from "../../../public/Images/hero-slide-burger.jpg";
@@ -102,7 +102,7 @@ const Banner = () => {
     <section
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full min-h-[580px] h-[82vh] sm:h-[86vh] lg:h-[90vh] overflow-hidden flex flex-col justify-between bg-black"
+      className="relative w-full min-h-[620px] h-screen max-h-[900px] overflow-hidden flex flex-col justify-between bg-black"
     >
       {/* Animated 4-Slide Background Carousel */}
       <AnimatePresence initial={false} custom={direction} mode="popLayout">
@@ -145,34 +145,7 @@ const Banner = () => {
       </AnimatePresence>
 
       {/* Cinematic Warm Dark Overlay */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/75 via-black/45 to-black/85 pointer-events-none" />
-
-      {/* Top Restaurant Info Bar */}
-      <div className="relative z-20 w-full border-b border-white/15 bg-black/25 backdrop-blur-[2px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-white/90">
-          <div className="flex items-center gap-2">
-            <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-            <span>Dhaka, Bangladesh</span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-6">
-            <a
-              href="tel:+8801234567890"
-              className="flex items-center gap-1.5 hover:text-orange-400 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-              <span>+880 1234 567 890</span>
-            </a>
-            <a
-              href="mailto:contact@tastebite.com"
-              className="hidden sm:flex items-center gap-1.5 hover:text-orange-400 transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-              <span>contact@tastebite.com</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/65 via-black/40 to-black/80 pointer-events-none" />
 
       {/* Left / Right Slider Controls */}
       <button
@@ -193,8 +166,8 @@ const Banner = () => {
         <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Centered Hero Content */}
-      <div className="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-14 lg:px-20">
+      {/* Centered Hero Content (padded at top for transparent Navbar) */}
+      <div className="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-14 lg:px-20 pt-24 sm:pt-28">
         <div className="max-w-4xl mx-auto text-center text-white">
           <AnimatePresence mode="wait">
             <motion.div
@@ -229,20 +202,13 @@ const Banner = () => {
             </motion.div>
           </AnimatePresence>
 
-          {/* Action Buttons */}
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* Primary Action Button */}
+          <div className="mt-8 sm:mt-10 flex items-center justify-center">
             <Link
               href="/menu"
-              className="w-full sm:w-auto bg-[#d95816] hover:bg-[#be490e] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] px-8 py-4 rounded-sm shadow-xl transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-[#d95816] hover:bg-[#be490e] text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] px-9 py-4 rounded-none shadow-xl transition-all duration-300 hover:-translate-y-0.5"
             >
               View Full Menus
-            </Link>
-
-            <Link
-              href="/ContactUs"
-              className="w-full sm:w-auto border border-white/85 hover:bg-white hover:text-gray-900 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] px-8 py-4 rounded-sm transition-all duration-300 hover:-translate-y-0.5"
-            >
-              Book a Table
             </Link>
           </div>
         </div>
@@ -275,7 +241,7 @@ const Banner = () => {
                     <motion.span
                       key={`bar-${slide.id}-${isPaused}`}
                       initial={{ scaleX: 0 }}
-                      animate={{ scaleX: isPaused ? 1 : 1 }}
+                      animate={{ scaleX: 1 }}
                       transition={{
                         duration: isPaused ? 0 : 4.5,
                         ease: "linear",

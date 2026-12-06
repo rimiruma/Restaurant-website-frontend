@@ -12,23 +12,26 @@ export const collections = {
 };
 
 let client;
-let clientPromise;
 
-if (!global._mongoClientPromise) {
-  client = new MongoClient(uri, {
-    serverApi: {
-      version: ServerApiVersion.v1,
-      strict: true,
-      deprecationErrors: true,
-    },
-  });
-  global._mongoClientPromise = client.connect();
+async function getClient() {
+  if (!global._mongoClientPromise) {
+    client = new MongoClient(uri, {
+      serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+      },
+    });
+    global._mongoClientPromise = client.connect().catch((err) => {
+      global._mongoClientPromise = null;
+      throw err;
+    });
+  }
+  return global._mongoClientPromise;
 }
-
-clientPromise = global._mongoClientPromise;
 
 // dbConnect function
 export async function dbConnect(collectionName) {
-  const connectedClient = await clientPromise;
+  const connectedClient = await getClient();
   return connectedClient.db(dbname).collection(collectionName);
 }
