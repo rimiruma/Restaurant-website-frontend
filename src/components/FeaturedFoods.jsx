@@ -1,100 +1,122 @@
 "use client";
 
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import React from "react";
-import Slider from "react-slick";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { Cormorant_Garamond } from "next/font/google";
+import { ArrowRight } from "lucide-react";
+import tableImg from "../../public/Images/philosophy-table.jpg";
+import chefImg from "../../public/Images/philosophy-chef.jpg";
 
-// Image listlist
-const images = [
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768587797/Chocolate_Cake_gblkzk.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768586898/Margherita_Pizza10_hrzow3.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768586700/Chocolate_Brownie3_z20w6v.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768586601/Chicken_Caesar_Salad12_gslsiq.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768586700/Chocolate_Brownie3_z20w6v.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768589071/Beverage_q0pu5t.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768588953/Lemonade_hxzfnn.jpg",
-  "https://res.cloudinary.com/djurp0vai/image/upload/v1768588148/Strawberry_Milkshake_aakjrk.jpg",
-];
-
-const settings = {
-  dots: true,
-  infinite: true,
-  speed: 600,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplay: true,
-  autoplaySpeed: 3000,
-  pauseOnHover: true,
-  responsive: [
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-      },
-    },
-    {
-      breakpoint: 768,
-      settings: {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-      },
-    },
-    {
-      breakpoint: 480,
-      settings: {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-      },
-    },
-  ],
-  adaptiveHeight: true, // ⭐ responsive feel better
-};
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
 
 const FeaturedFoods = () => {
   return (
-    <div className="py-10 bg-white">
-
-      {/* 🔹 Animated Title */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2 }}
-        className="
-          text-center font-extrabold mb-8
-          text-2xl sm:text-3xl md:text-4xl
-          bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500
-          bg-clip-text text-transparent
-        "
-      >
-        Our Popular Dishes 🍴
-      </motion.h1>
-
-      <div className="max-w-6xl mx-auto px-4">
-        <Slider {...settings}>
-          {images.map((src, index) => (
-            <div key={index}>
-              <div
-                className="
-                  relative w-full
-                  h-56 sm:h-64 md:h-72 lg:h-80
-                "
+    <section className="w-full bg-[#fbf7f2] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Side: Overlapping Editorial Dual-Photo Collage */}
+          <div className="lg:col-span-7 relative flex items-end justify-center lg:justify-start">
+            {/* Smaller Sunlit Bistro Table Photo (Tucked Left-Bottom) */}
+            <motion.div
+              initial={{ opacity: 0, x: -30, y: 30 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="relative z-10 w-[44%] sm:w-[40%] aspect-[3/4] -mr-[10%] sm:-mr-[8%] shadow-xl overflow-hidden group"
+            >
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="relative w-full h-full"
               >
                 <Image
-                  src={src}
-                  alt={`Dish ${index + 1}`}
+                  src={tableImg}
+                  alt="Sunlit Outdoor Dining Table"
                   fill
-                  className="object-cover rounded-lg"
+                  placeholder="blur"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-              </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Taller Main Chef Plating Photo (Overlapping Front-Right) */}
+            <motion.div
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.15 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="relative z-20 w-[66%] sm:w-[68%] aspect-[3/4] shadow-2xl overflow-hidden group border-l-4 border-[#fbf7f2]"
+            >
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{
+                  duration: 11,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative w-full h-full"
+              >
+                <Image
+                  src={chefImg}
+                  alt="Chef Plating Fine Dining Dishes"
+                  fill
+                  placeholder="blur"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Right Side: Food Philosophy Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-5"
+          >
+            {/* Eyebrow */}
+            <div className="flex items-center gap-4 mb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d95816]">
+                Quality &amp; Balance
+              </span>
+              <span className="h-px w-16 sm:w-24 bg-[#d95816]/60" />
             </div>
-          ))}
-        </Slider>
+
+            {/* Serif Headline */}
+            <h2
+              className={`${cormorant.className} text-4xl sm:text-5xl lg:text-[3.4rem] font-medium uppercase tracking-wide text-[#1a1a1a] leading-[1.1]`}
+            >
+              Our Food
+              <br />
+              Philosophy
+            </h2>
+
+            {/* Description */}
+            <p className="mt-6 text-sm sm:text-base text-[#555555] leading-relaxed max-w-md">
+              Simple and balanced. Our chefs bring together seasonal ingredients
+              and specialties from around the world to craft a culinary
+              experience full of warmth and surprising artistry.
+            </p>
+
+            {/* CTA Button */}
+            <div className="mt-8">
+              <Link
+                href="/aboutUs"
+                className="inline-flex items-center gap-2 bg-[#d95816] hover:bg-[#be490e] text-white text-xs font-semibold uppercase tracking-[0.2em] px-8 py-4 rounded-none shadow-sm transition-all duration-300 hover:-translate-y-0.5 group"
+              >
+                <span>Learn More</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
